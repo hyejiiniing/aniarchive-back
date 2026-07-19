@@ -1,10 +1,24 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AnimeModule } from './anime/anime.module';
 
 @Module({
-  imports: [AnimeModule],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'mysql',
+      host: 'localhost',
+      port: 3306,
+      username: 'root',
+      password: '',
+      database: 'aniarchive',
+      autoLoadEntities: true,
+      synchronize: true,
+    }),
+    AnimeModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
